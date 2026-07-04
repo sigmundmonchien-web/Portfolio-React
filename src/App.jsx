@@ -30,7 +30,7 @@ function Layout() {
       <ScrollToTop />
       {isHome && (
         <div className="hero-bg">
-          <img src="/fondbleu.png" alt="" />
+          <img src="/portfolio-react/fondbleu.png" alt="" />
         </div>
       )}
       <main className={isHome ? '' : 'main-container'}>
@@ -50,7 +50,7 @@ function Layout() {
 
 export default function App() {
   return (
-    <BrowserRouter>
+    <BrowserRouter basename='/portfolio-react'>
       <Routes>
         <Route path="/*" element={<Layout />} />
       </Routes>

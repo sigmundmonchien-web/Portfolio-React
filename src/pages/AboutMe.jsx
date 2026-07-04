@@ -12,7 +12,7 @@ export default function AboutMe() {
         <p className="aboutme-hobbies">{t.about.hobbies}</p>
       </div>
       <div className="aboutme-photo">
-        <img src="/ImageCV.jpg" alt="Photo de Suzon Alberty" />
+        <img src="/portfolio-react/photoportfolio.png" alt="Photo de Suzon Alberty" />
       </div>
     </section>
   )

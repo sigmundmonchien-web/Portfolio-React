@@ -40,7 +40,7 @@ export default function Navbar() {
       >
         <div className="header-inner">
           <NavLink to="/" className="mylogo">
-            <img src="/logo-initiales.svg" alt="Logo de Suzon Alberty" />
+            <img src="/portfolio-react/logo-initiales.svg" alt="Logo de Suzon Alberty" />
           </NavLink>
 
           <input
