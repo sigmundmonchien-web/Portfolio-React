@@ -1,6 +1,7 @@
 import { useState, useEffect } from 'react'
 import { getProjects } from '../api/api'
 import { useLang } from '../i18n/useLang'
+import styles from './Portfolio.module.css'
 
 const IMAGE_BASE = 'https://alberty.bes-webdeveloper-seraing.be/portfoliodynamique/admin/uploads/'
 
@@ -18,44 +19,47 @@ export default function Portfolio() {
   }, [])
 
   return (
-    <section id="portfolio">
-      <div className="portfolio-text-block">
-        <h1>{t.portfolio.title} <em>{t.portfolio.titleEm}</em></h1>
-        <div className="portfolio-text-content">
-          <p className="intro">{t.portfolio.intro}</p>
-          <p className="conclusion">{t.portfolio.conclusion}</p>
+    <section id="portfolio" className={styles.portfolio}>
+      <div className={`wrap ${styles.head}`}>
+        <div className={styles.headL}>
+          <div className="eyebrow">{t.portfolio.eyebrow}</div>
+          <h2 className={styles.title}>{t.portfolio.title} <em className={styles.titleEm}>{t.portfolio.titleEm}</em></h2>
+        </div>
+        <div className={styles.headR}>
+          <p className={styles.intro}>{t.portfolio.intro}</p>
+          <p className={styles.conclusion}>{t.portfolio.conclusion}</p>
         </div>
       </div>
 
-      <div className="portfolio-sections">
+      <div className={`wrap ${styles.grid}`}>
         {loading && (
-          <div className="loading-state">
-            <span className="loading-dot"></span>
-            <span className="loading-dot"></span>
-            <span className="loading-dot"></span>
+          <div className={styles.loadingState}>
+            <span className={styles.loadingDot}></span>
+            <span className={styles.loadingDot}></span>
+            <span className={styles.loadingDot}></span>
           </div>
         )}
-        {error && <p className="error">{error}</p>}
+        {error && <p className={styles.error}>{error}</p>}
         {!loading && !error && projects.length === 0 && (
-          <p className="empty-state">{t.portfolio.empty}</p>
+          <p className={styles.emptyState}>{t.portfolio.empty}</p>
         )}
         {projects.map(project => (
-          <div className="project-card" key={project.id}>
+          <div className={styles.card} key={project.id}>
             {project.image
               ? <img
-                  className="project-card-image"
+                  className={styles.cardImage}
                   src={IMAGE_BASE + encodeURIComponent(project.image)}
                   alt={`${project.titre}`}
                 />
-              : <div className="project-card-image-placeholder">{t.portfolio.noImage}</div>
+              : <div className={styles.cardImagePlaceholder}>{t.portfolio.noImage}</div>
             }
-            <div className="project-card-body">
-              <h2>{project.titre}</h2>
-              <p>{project.description}</p>
+            <div className={styles.cardBody}>
+              <h3 className={styles.cardTitle}>{project.titre}</h3>
+              <p className={styles.cardDesc}>{project.description}</p>
               {project.technologies?.length > 0 && (
-                <div className="project-card-techs">
+                <div className={styles.techs}>
                   {project.technologies.map(tech => (
-                    <span className="tech-tag" key={tech.id}>{tech.nom}</span>
+                    <span className={styles.techTag} key={tech.id}>{tech.nom}</span>
                   ))}
                 </div>
               )}

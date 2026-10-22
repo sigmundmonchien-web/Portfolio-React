@@ -1,16 +1,34 @@
-/* style.css - Version portfolio PHP dynamique */
-@import url('https://fonts.googleapis.com/css2?family=Syne:wght@400;700;800&family=Space+Grotesk:wght@400;500;700&display=swap');
 /* ============================================================
-   VARIABLES & RESET
+   NOCTURNE — design tokens, reset, shared helpers
+   Thème sombre wine + accent bleu. Les styles propres à chaque
+   section vivent dans le module CSS du composant correspondant.
    ============================================================ */
+
 :root {
-  --color-bg: #F2ece1;
-  --color-primary: #0034d3;
-  --color-accent: #b32000;
-  --color-accent-light: #a05353;
-  --container-width: 960px;
-  --container-wide: 992px;
-  --border-thick: 1px;
+  /* --- Brand --- */
+  --accent: #6E8EE8;
+  --accent-ink: oklch(0.16 0.05 250);
+
+  /* --- Surfaces --- */
+  --bg: oklch(0.19 0.055 18);
+  --bg-frame: oklch(0.15 0.045 16);
+  --bg-work: oklch(0.155 0.05 17);
+  --bg-card: oklch(0.17 0.05 17 / 0.5);
+
+  /* --- Ink (texte sur fond sombre) --- */
+  --ink: oklch(0.93 0.02 60);
+  --ink-82: oklch(0.93 0.02 60 / 0.82);
+  --ink-75: oklch(0.93 0.02 60 / 0.75);
+  --ink-70: oklch(0.93 0.02 60 / 0.70);
+  --ink-55: oklch(0.93 0.02 60 / 0.55);
+  --line: oklch(0.93 0.02 60 / 0.14);
+  --line-soft: oklch(0.93 0.02 60 / 0.10);
+
+  /* --- Typo --- */
+  --serif: 'Spectral', Georgia, serif;
+  --mono: 'Space Mono', ui-monospace, monospace;
+
+  --maxw: 1180px;
 }
 
 * {
@@ -19,1022 +37,156 @@
   box-sizing: border-box;
 }
 
-/* ============================================================
-   BASE
-   ============================================================ */
-html, body {
+html {
+  scroll-behavior: smooth;
   height: 100%;
+  scroll-snap-type: y proximity;
 }
 
 body {
-  font-family: 'syne', sans-serif;
-  background-color: transparent;
-  color: var(--color-primary);
-  line-height: 1.8;
-  font-size: 16px;
-  font-weight: 500;
+  height: 100%;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--mono);
+  -webkit-font-smoothing: antialiased;
   display: flex;
   flex-direction: column;
   min-height: 100vh;
 }
 
-/* ============================================================
-   FOND GRAIN — toutes les pages (main, header, footer)
-   Fixed plein écran en z-index: -2, header/footer transparents
-   pour laisser le grain apparaître partout uniformément.
-   ============================================================ */
-body::before {
-  content: '';
-  position: fixed;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 100%;
-  z-index: -2;
-  pointer-events: none;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='4' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='300' height='300' filter='url(%23noise)' opacity='0.30'/%3E%3C/svg%3E");
-  background-repeat: repeat;
-  background-size: 300px 300px;
-  background-color: #F0F0F2;
-}
-
-/* ============================================================
-   TYPOGRAPHIE
-   ============================================================ */
-h1 {
-  font-family: 'Space Grotesk', sans-serif;
-  color: var(--color-accent);
-  text-transform: uppercase;
-  font-weight: lighter;
-  font-size: 4rem;
-  margin-bottom: 1.5rem;
-  line-height: 1.2;
-}
-
-/* ============================================================
-   LIENS
-   ============================================================ */
 a {
-  color: var(--color-primary);
+  color: inherit;
   text-decoration: none;
-  transition: all 0.3s ease;
 }
 
-a:hover,
-a:focus,
-a:active {
-  color: var(--color-accent);
+h1, h2, h3 {
+  font-weight: 400;
 }
 
 /* ============================================================
-   BOUTONS
+   HELPERS PARTAGÉS
    ============================================================ */
+.wrap {
+  max-width: var(--maxw);
+  margin: 0 auto;
+  padding-left: 40px;
+  padding-right: 40px;
+}
+
+/* Scroll snap "par section" : chaque section occupe le viewport entier
+   et accroche au scroll. proximity (pas mandatory) laisse une section
+   plus haute que 100vh (contenu long sur mobile) se scroller librement
+   au lieu de forcer le snap au milieu de son contenu. */
+#hero, #aboutme, #portfolio, #services, #contact {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  scroll-snap-align: start;
+  scroll-margin-top: 90px; /* compense la nav fixed (~74px) */
+}
+
+/* Les enfants flex refusent par défaut de rétrécir sous leur contenu
+   (min-width: auto) : sans ça, une grille interne avec minmax(280px, …)
+   fait déborder la section horizontalement sur petit écran. */
+#hero > *, #aboutme > *, #portfolio > *, #services > *, #contact > * {
+  min-width: 0;
+  width: 100%;
+}
+
+.eyebrow {
+  font-family: var(--mono);
+  font-size: 12px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+
+.serif-i { font-style: italic; }
+.accent { color: var(--accent); }
+
 .btn {
   display: inline-block;
-  padding: 0.8rem 1.5rem;
-  background-color: var(--color-primary);
-  color: white;
-  border-radius: 4px;
-  font-weight: 500;
-  transition: all 0.3s;
-  border: none;
+  font-family: var(--mono);
+  font-size: 12px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  padding: 13px 22px;
+  border-radius: 100px;
+  border: 1px solid transparent;
   cursor: pointer;
-  margin-top: 1rem;
-  text-decoration: none;
+  transition: opacity 0.2s ease, border-color 0.2s ease, color 0.2s ease, background 0.2s ease;
 }
 
-.btn:hover {
-  background-color: var(--color-accent);
-  color: white;
-  transform: translateY(-2px);
+.btn--solid {
+  background: var(--accent);
+  color: var(--accent-ink);
+}
+.btn--solid:hover { opacity: 0.88; }
+
+.btn--ghost {
+  background: transparent;
+  border-color: oklch(0.93 0.02 60 / 0.35);
+  color: var(--ink);
+}
+.btn--ghost:hover {
+  border-color: var(--accent);
+  color: var(--accent);
 }
 
-.btn,
-.btn:hover,
-.btn:focus {
-  text-decoration: none;
+.chip {
+  font-family: var(--mono);
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  padding: 8px 14px;
+  border: 1px solid oklch(0.93 0.02 60 / 0.22);
+  border-radius: 100px;
+  color: var(--ink-75);
 }
 
-.btn::after {
-  display: none !important;
+.badge {
+  font-family: var(--mono);
+  font-size: 10px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  padding: 5px 11px;
+  border-radius: 100px;
+  border: 1px solid var(--accent);
+  color: var(--accent);
 }
 
-/* ============================================================
-   HERO-BG — image de fond plein écran (home uniquement)
-   Fixed z-index: -1, au-dessus du grain, couvre header et footer.
-   ============================================================ */
-.hero-bg {
-  display: none;
-  position: fixed;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 100%;
-  z-index: -1;
+/* Bloom : tache de couleur floutée utilisée dans les cadres image */
+.bloom {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(26px);
+  mix-blend-mode: screen;
   pointer-events: none;
 }
 
-.hero-bg img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  object-position: center;
+/* Trame de points (texture halftone) */
+.dots {
+  position: absolute;
+  inset: 0;
+  background-image: radial-gradient(circle, oklch(0.98 0 0 / 0.85) 0.7px, transparent 1.5px);
+  background-size: 5px 5px;
+  mix-blend-mode: overlay;
+  opacity: 0.5;
+  pointer-events: none;
 }
 
-/* Activation sur la page home uniquement */
-body.page-home .hero-bg {
-  display: block;
-}
+@keyframes drift  { 0%, 100% { transform: translate3d(0, 0, 0) scale(1); } 50% { transform: translate3d(14px, -18px, 0) scale(1.06); } }
+@keyframes driftB { 0%, 100% { transform: translate3d(0, 0, 0) scale(1); } 50% { transform: translate3d(-20px, 12px, 0) scale(1.08); } }
+@keyframes breathe { 0%, 100% { opacity: 0.55; } 50% { opacity: 0.9; } }
 
-
-/* ============================================================
-   HEADER
-   ============================================================ */
-header {
-  background-color: transparent;
-  padding: 1rem 2rem;
+/* Grain fixe plein écran — à monter une fois dans le layout (App.jsx) */
+.grain {
   position: fixed;
-  top: 0;
-  z-index: 1000;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-}
-
-/* Barre de séparation centrée, pas pleine largeur */
-header::after {
-  content: '';
-  position: absolute;
-  bottom: 0;
-  left: 50%;
-  transform: translateX(-50%);
-  width: var(--container-wide);
-  max-width: calc(100% - 5rem);
-  height: 0.5px;
-  background-color: var(--color-primary);
-}
-
-.header-inner {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  width: 100%;
-  max-width: var(--container-wide);
-  gap: 1rem;
-}
-
-/* ============================================================
-   LOGO
-   ============================================================ */
-.mylogo {
-  text-decoration: none;
-  display: inline-block;
-  flex-shrink: 0;
-}
-
-.mylogo img {
-  height: 50px;
-  width: auto;
-}
-
-.mylogo:hover {
-  opacity: 0.8;
-  transform: scale(1.02);
-  transition: all 0.3s ease;
-}
-
-/* ============================================================
-   HAMBURGER
-   ============================================================ */
-.menu-toggle {
-  display: none;
-}
-
-.hamburger {
-  cursor: pointer;
-  display: none;
-}
-
-.hamburger-line {
-  display: block;
-  width: 25px;
-  height: 3px;
-  background-color: var(--color-accent-light);
-  margin: 5px 0;
-}
-
-/* ============================================================
-   NAVIGATION
-   ============================================================ */
-nav ul {
-  display: flex;
-  list-style: none;
-  gap: 1.5rem;
-}
-
-nav a {
-  font-weight: 500;
-  padding: 0.5rem 0;
-  position: relative;
-  color: var(--color-primary);
-  transition: color 0.3s ease;
-}
-
-nav a::after {
-  content: '';
-  position: absolute;
-  bottom: 0;
-  left: 0;
-  width: 0;
-  height: 2px;
-  background-color: var(--color-accent);
-  transition: width 0.3s ease;
-}
-
-nav a:hover::after,
-nav a:focus::after,
-nav a.active::after {
-  width: 100%;
-}
-
-nav ul li a.active {
-  color: var(--color-accent-light);
-  font-weight: bold;
-}
-
-/* ============================================================
-   MAIN CONTAINER
-   ============================================================ */
-.main-container {
-  width: 100%;
-  max-width: var(--container-width);
-  margin: 75px auto;
-  padding: 0 2rem;
-  flex: 1;
-}
-
-/* ============================================================
-   SECTIONS (base)
-   ============================================================ */
-section {
-  padding: 3rem 0;
-}
-
-/* ============================================================
-   SECTION HERO (home.php)
-   L'image de fond est gérée par .hero-bg (fixed, plein écran).
-   La section #hero sert uniquement à centrer le texte.
-   ============================================================ */
-#hero {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  min-height: calc(100vh - 80px);
-  text-align: center;
-}
-
-/* L'image dans home.php est cachée — c'est le .hero-bg du template qui s'en charge */
-#hero .hero-image {
-  display: none;
-}
-
-.hero-content {
-  position: relative;
-  z-index: 2;
-  text-align: center;
-  padding: 2rem;
-  background: none;
-  border: none;
-  border-radius: 0;
-  max-width: 600px;
-}
-
-/* Le bouton .btn dans le hero est caché */
-.hero-content .btn {
-  display: none;
-}
-
-/* Lien discret optionnel à la place du bouton */
-.home-link {
-  display: inline-block;
-  margin-top: 2rem;
-  color: var(--color-primary);
-  font-weight: 600;
-  letter-spacing: 0.05em;
-  text-transform: uppercase;
-  font-size: 20px;
-  border-bottom: 1px solid currentColor;
-  padding-bottom: 2px;
-  transition: color 0.3s ease;
-}
-
-.home-link:hover {
-  color: var(--color-accent);
-}
-
-/* ============================================================
-   À PROPOS
-   ============================================================ */
-#aboutme {
-  display: flex;
-  gap: 3rem;
-  align-items: center;
-}
-
-.aboutme-text,
-.aboutme-photo {
-  flex: 1;
-  min-width: 0;
-  display: flex;
-  flex-direction: column;
-  gap: 1.5rem;
-}
-
-.aboutme-text h1 {
-  margin-bottom: 1rem;
-}
-
-.aboutme-text p {
-  margin: 0;
-  text-align: justify;
-}
-
-.aboutme-photo {
-  align-items: center;
-  justify-content: flex-start;
-}
-
-.aboutme-photo img {
-  width: auto;
-  max-width: 80%;
-  max-height: 400px;
-  border: 15px solid white;
-  border-bottom: 50px solid white;
-  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
-  filter: sepia(10%) brightness(98%) contrast(105%);
-  object-position: top;
-  background: white;
-}
-
-/* ============================================================
-   SERVICES — deux colonnes côte à côte
-   ============================================================ */
-#services {
-  display: grid;
-  grid-template-columns: minmax(150px, 1fr) minmax(300px, 2fr);
-  align-items: start;
-  gap: 5rem;
-  min-height: 70vh;
-}
-
-.header-intro-wrapper {
-  grid-column: 1;
-  display: flex;
-  flex-direction: column;
-  gap: 1rem;
-  height: auto;
-  border-right: 2px solid var(--color-accent);
-  padding-left: 0;
-}
-
-.header-container {
-  writing-mode: vertical-lr;
-  transform: rotate(180deg);
-  text-align: left;
-  white-space: nowrap;
-  position: static;
-  top: 120px;
-}
-
-.services-columns {
-  grid-column: 2;
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 3rem;
-  align-items: start;
-}
-
-.services-container h2 {
-  font-family: 'Space Grotesk', sans-serif;
-  font-size: 1rem;
-  font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: 0.08em;
-  color: var(--color-accent);
-  margin-bottom: 1rem;
-  padding-bottom: 0.5rem;
-  border-bottom: 1px solid rgba(128, 0, 32, 0.2);
-}
-
-.competence-list,
-.tech-list {
-  list-style: none;
-  display: flex;
-  flex-direction: column;
-  gap: 0.5rem;
-}
-
-.competence-list li,
-.tech-list li {
-  padding: 0.4rem 0;
-  border-bottom: 1px dashed rgba(27, 0, 181, 0.1);
-  font-size: 0.95rem;
-}
-
-.competence-list li:last-child,
-.tech-list li:last-child {
-  border-bottom: none;
-}
-
-#services .intro {
-  margin-top: auto;
-  font-size: smaller;
-  padding-top: 2rem;
-  font-style: italic;
-  writing-mode: horizontal-tb;
-}
-
-/* Responsive services */
-@media (max-width: 992px) {
-  .services-columns {
-    grid-template-columns: 1fr;
-    gap: 2rem;
-  }   
-}
-
-/* ============================================================
-   PORTFOLIO — cartes uniformes
-   ============================================================ */
-#portfolio {
-  display: flex;
-  flex-direction: column;
-  gap: 3rem;
-}
-
-.portfolio-text-block {
-  display: grid;
-  grid-template-columns: 35% 65%;
-  gap: 2rem;
-  align-items: start;
-}
-
-#portfolio h1 {
-  text-align: left;
-  white-space: normal;
-  margin: 0;
-  padding-right: 1.5rem;
-  border-right: 2px solid var(--color-accent);
-  line-height: 1.3;
-  height: 100%;
-  justify-self: end;
-  overflow-wrap: break-word;
-}
-
-.portfolio-text-content {
-  display: flex;
-  flex-direction: column;
-  gap: 1.5rem;
-  padding-left: 2rem;
-}
-
-#portfolio .conclusion {
-  font-style: italic;
-  padding-top: 1.5rem;
-  margin-top: 1rem;
-  border-top: 1px dashed rgba(128, 0, 32, 0.3);
-}
-
-.portfolio-sections {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-  gap: 2rem;
-}
-
-/* Carte projet */
-.project-card {
-  display: flex;
-  flex-direction: column;
-  border: 1px solid rgba(27, 0, 181, 0.15);
-  border-radius: 4px;
-  overflow: hidden;
-  background: rgba(255, 255, 255, 0.6);
-  transition: box-shadow 0.3s ease, transform 0.3s ease;
-}
-
-.project-card:hover {
-  box-shadow: 0 6px 20px rgba(27, 0, 181, 0.12);
-  transform: translateY(-3px);
-}
-
-.project-card-image {
-  width: 100%;
-  height: 180px;
-  object-fit: cover;
-  object-position: top;
-  display: block;
-}
-
-.project-card-image-placeholder {
-  width: 100%;
-  height: 180px;
-  background-color: rgba(27, 0, 181, 0.05);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  color: var(--color-accent-light);
-  font-size: 0.85rem;
-  font-style: italic;
-}
-
-.project-card-body {
-  padding: 1.2rem;
-  display: flex;
-  flex-direction: column;
-  gap: 0.6rem;
-  flex: 1;
-}
-
-.project-card-body h2 {
-  font-family: 'Space Grotesk', sans-serif;
-  font-size: 1.1rem;
-  font-weight: 700;
-  color: var(--color-primary);
-  margin: 0;
-}
-
-.project-card-body p {
-  font-size: 0.9rem;
-  line-height: 1.6;
-  color: var(--color-primary);
-  flex: 1;
-}
-
-.project-card-techs {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.4rem;
-  margin-top: 0.4rem;
-}
-
-.tech-tag {
-  font-size: 0.75rem;
-  padding: 0.2rem 0.6rem;
-  border: 1px solid var(--color-accent-light);
-  border-radius: 2px;
-  color: var(--color-accent);
-  background: transparent;
-}
-
-
-/* ============================================================
-   CONTACT
-   ============================================================ */
-.contact-container {
-  display: flex;
-  gap: 4rem;
-  align-items: start;
-}
-
-.contact-info {
-  flex: 1;
-  min-width: 0;
-  display: flex;
-  flex-direction: column;
-  gap: 1.5rem;
-}
-
-.contact-info .intro {
-  font-style: italic;
-  color: var(--color-accent-light);
-}
-
-.contact-links {
-  display: flex;
-  flex-direction: column;
-  gap: 1.2rem;
-  margin-top: 0.5rem;
-}
-
-.contact-link-item {
-  display: flex;
-  flex-direction: column;
-  gap: 0.2rem;
-}
-
-.contact-link-label {
-  font-size: 0.75rem;
-  text-transform: uppercase;
-  letter-spacing: 0.08em;
-  color: var(--color-accent);
-  font-weight: 700;
-}
-
-.contact-link-item a {
-  font-size: 0.9rem;
-  word-break: break-all;
-}
-
-.contact-form {
-  flex: 1;
-  min-width: 0;
-  display: flex;
-  flex-direction: column;
-  gap: 1.5rem;
-}
-
-.form-intro {
-  font-style: italic;
-  font-size: 0.9rem;
-  color: var(--color-accent-light);
-}
-
-.contact-form form {
-  display: flex;
-  flex-direction: column;
-  gap: 1.2rem;
-}
-
-/* Chaque champ : label + input + erreur groupés */
-.form-field {
-  display: flex;
-  flex-direction: column;
-  gap: 0.4rem;
-}
-
-.form-field label {
-  font-size: 0.85rem;
-  font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: 0.06em;
-  color: var(--color-primary);
-}
-
-.contact-form input,
-.contact-form textarea {
-  padding: 0.8rem;
-  border: 1px solid rgba(27, 0, 181, 0.3);
-  border-radius: 4px;
-  width: 100%;
-  background-color: rgba(240, 240, 242, 0.6);
-  color: var(--color-primary);
-  font-family: 'Syne', sans-serif;
-  font-size: 0.95rem;
-  transition: border-color 0.2s ease, box-shadow 0.2s ease;
-}
-
-.contact-form input:focus,
-.contact-form textarea:focus {
-  outline: none;
-  border-color: var(--color-primary);
-  box-shadow: 0 0 0 3px rgba(27, 0, 181, 0.08);
-}
-
-.contact-form input.invalid,
-.contact-form textarea.invalid {
-  border-color: var(--color-accent);
-}
-
-.contact-form textarea {
-  resize: vertical;
-  min-height: 150px;
-}
-
-.field-error {
-  font-size: 0.8rem;
-  color: var(--color-accent);
-}
-
-.alert {
-  padding: 0.8rem 1rem;
-  border-radius: 4px;
-  font-size: 0.9rem;
-}
-
-.alert-success {
-  background-color: #d4edda;
-  color: #155724;
-  border: 1px solid #c3e6cb;
-}
-
-.alert-danger {
-  background-color: #f8d7da;
-  color: #721c24;
-  border: 1px solid #f5c6cb;
-}
-
-/* ============================================================
-   FOOTER
-   ============================================================ */
-footer {
-  background-color: transparent;
-  padding: 1.5rem 2rem;
-  display: flex;
-  justify-content: center;
-  margin-top: auto;
-  position: relative;
-}
-
-/* Barre de séparation centrée, pas pleine largeur */
-footer::before {
-  content: '';
-  position: absolute;
-  top: 0;
-  left: 50%;
-  transform: translateX(-50%);
-  width: var(--container-wide);
-  max-width: calc(100% - 4rem);
-  height: var(--border-thick);
-  background-color: var(--color-primary);
-}
-
-.footer-inner {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  width: 100%;
-  max-width: var(--container-wide);
-}
-
-.footer-left,
-.footer-right {
-  display: flex;
-  align-items: center;
-}
-
-.footer-right {
-  gap: 1.5rem;
-}
-
-/* ============================================================
-   RESPONSIVE
-   ============================================================ */
-/* ============================================================
-   RESPONSIVE MOBILE — corrections globales
-   ============================================================ */
-@media (max-width: 992px) {
-  #aboutme,
-  .contact-container {
-    flex-direction: column;
-    gap: 2rem;
-  }
-
-  #services {
-    display: flex;
-    flex-direction: column;
-    gap: 1.5rem;
-  }
-
-  .header-intro-wrapper {
-    border-right: none;
-    border-bottom: 2px solid var(--color-accent);
-    padding-bottom: 1rem;
-  }
-
-  .header-container {
-    writing-mode: horizontal-tb;
-    transform: none;
-  }
-
-  .services-columns {
-    grid-template-columns: 1fr;
-  }
-
-  .portfolio-text-block {
-    grid-template-columns: 1fr;
-  }
-
-  #portfolio h1 {
-    border-right: none;
-    border-bottom: 2px solid var(--color-accent);
-    padding-right: 0;
-    padding-bottom: 1rem;
-    height: auto;
-    justify-self: start;
-  }
-
-  .portfolio-text-content {
-    padding-left: 0;
-  }
-}
-
-@media (max-width: 768px) {
-  .hamburger {
-    display: block;
-  }
-
-  nav {
-    width: 100%;
-    display: none;
-    order: 3;
-  }
-
-  #menu-toggle:checked ~ nav {
-    display: block;
-  }
-
-  .header-inner {
-    flex-wrap: wrap;
-  }
-
-  /* Contact en colonne sur mobile */
-  .contact-container {
-    flex-direction: column;
-  }
-
-  /* Cartes portfolio en une colonne */
-  .portfolio-sections {
-    grid-template-columns: 1fr;
-  }
-
-  footer {
-    flex-direction: column;
-  }
-
-  .footer-inner {
-    flex-direction: column;
-    gap: 1rem;
-    text-align: center;
-  }
-
-  .footer-left,
-  .footer-right {
-    width: 100%;
-    justify-content: center;
-  }
-}
-
-@media (max-width: 480px) {
-  .main-container {
-    padding: 0 1rem;
-  }
-
-  h1 {
-    font-size: 2rem;
-  }
-
-  .hero-content {
-    padding: 1rem;
-  }
-
-  .project-card-image {
-    height: 140px;
-  }
-}
-/* ============================================================
-   CORRECTIONS REACT
-   ============================================================ */
-
-
-
-/* Navbar hover : majuscules + gras */
-nav a:hover,
-nav a:focus {
-  text-transform: uppercase;
-  font-weight: bold;
-}
-
- a:hover,
- a:focus {
-  text-transform: uppercase;
-  font-weight: bold;
-}
-
-/* ============================================================
-   TRANSITIONS DE PAGE — fade in
-   ============================================================ */
-@keyframes fadeIn {
-  from {
-    opacity: 0;
-    transform: translateY(10px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
-
-main > * {
-  animation: fadeIn 0.35s ease forwards;
-}
-
-/* ============================================================
-   HERO — améliorations
-   ============================================================ */
-.hero-eyebrow {
-  font-size: 0.8rem;
-  text-transform: uppercase;
-  letter-spacing: 0.15em;
-  color: var(--color-accent-light);
-  margin-bottom: 0.5rem;
-}
-
-.hero-subtitle {
-  font-size: 1.2rem;
-  color: var(--color-primary);
-  opacity: 0.75;
-  margin-bottom: 0.5rem;
-}
-
-.hero-actions {
-  display: flex;
-  align-items: center;
-  gap: 2rem;
-  justify-content: center;
-  margin-top: 2rem;
-  flex-wrap: wrap;
-}
-
-.aboutme-hobbies {
-  margin-top: 0.5rem;
-  font-style: italic;
-  color: var(--color-accent-light);
-  font-size: 0.95rem;
-  border-top: 1px dashed rgba(128, 0, 32, 0.2);
-  padding-top: 1rem;
-}
-
-
-/* ============================================================
-   PORTFOLIO — loader + états vides
-   ============================================================ */
-.loading-state {
-  display: flex;
-  gap: 0.5rem;
-  padding: 2rem;
-  justify-content: center;
-  grid-column: 1 / -1;
-}
-
-.loading-dot {
-  width: 8px;
-  height: 8px;
-  border-radius: 50%;
-  background-color: var(--color-accent-light);
-  animation: dotPulse 1.2s ease-in-out infinite;
-}
-
-.loading-dot:nth-child(2) { animation-delay: 0.2s; }
-.loading-dot:nth-child(3) { animation-delay: 0.4s; }
-
-@keyframes dotPulse {
-  0%, 100% { opacity: 0.3; transform: scale(0.8); }
-  50% { opacity: 1; transform: scale(1); }
-}
-
-.empty-state {
-  grid-column: 1 / -1;
-  text-align: center;
-  font-style: italic;
-  color: var(--color-accent-light);
-  padding: 3rem;
-}
-/* ============================================================
-   SERVICES — finitions listes
-   ============================================================ */
-.list-marker {
-  color: var(--color-accent);
-  margin-right: 0.6rem;
-  font-weight: 700;
-}
-
-.competence-list li,
-.tech-list li {
-  display: flex;
-  align-items: baseline;
-  padding: 0.5rem 0;
-  border-bottom: 1px dashed rgba(27, 0, 181, 0.1);
-  font-size: 0.95rem;
-}
-
-.competence-list li:last-child,
-.tech-list li:last-child {
-  border-bottom: none;
-}
-
-.loading-text {
-  font-style: italic;
-  font-size: 0.9rem;
-  color: var(--color-accent-light);
-}
-/* ============================================================
-   BOUTON LANGUE
-   ============================================================ */
-.lang-toggle {
-  background: none;
-  border: 1px solid var(--color-primary);
-  color: var(--color-primary);
-  font-family: 'Syne', sans-serif;
-  font-size: 0.75rem;
-  font-weight: 700;
-  letter-spacing: 0.1em;
-  padding: 0.3rem 0.6rem;
-  border-radius: 2px;
-  cursor: pointer;
-  transition: all 0.3s ease;
-  flex-shrink: 0;
-}
-
-.lang-toggle:hover {
-  background-color: var(--color-primary);
-  color: white;
+  inset: 0;
+  z-index: 60;
+  pointer-events: none;
+  opacity: 0.09;
+  mix-blend-mode: overlay;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='ng'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23ng)'/%3E%3C/svg%3E");
 }

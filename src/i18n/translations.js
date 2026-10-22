@@ -14,6 +14,7 @@ export const translations = {
       contact: 'Me contacter',
     },
     about: {
+      eyebrow: '01 / à propos',
       title: 'À propos de moi',
   p1: "Après plusieurs années en support technique, j'ai choisi de me reconvertir dans le développement web, un domaine qui me plaît pour sa dimension technique et la logique de résolution de problèmes qu'il implique.",
   p2: "J'ai commencé à apprendre le code en autodidacte il y a deux ans. Je termine aujourd'hui une formation de deux ans en développement web afin de consolider et approfondir mes compétences.",
@@ -21,6 +22,7 @@ export const translations = {
   hobbies: "En dehors du code, j'aime la musique, les jeux vidéo et les voyages.",
 },
     portfolio: {
+      eyebrow: '02 / portfolio',
       title: 'Mes',
       titleEm: 'projets',
       intro: "Ces projets m'ont permis de travailler avec des technologies comme HTML, CSS, JavaScript et PHP, tout en développant progressivement mes compétences en développement web.",
@@ -31,6 +33,7 @@ export const translations = {
       technologies: 'Technologies',
     },
     services: {
+      eyebrow: '03 / services',
       title: 'MES SERVICES',
       intro: "En tant que développeuse web en formation, je propose des services adaptés aux besoins de projets en création ou en amélioration.",
       competences: 'Compétences',
@@ -38,6 +41,7 @@ export const translations = {
       loading: 'Chargement…',
     },
     contact: {
+      eyebrow: '04 / contact',
       title: 'Me Contacter',
       intro: "Vous avez un projet, une question ou envie d'échanger ?",
       formIntro: 'Ou laissez-moi un message :',
@@ -72,6 +76,7 @@ export const translations = {
       contact: 'Get in touch',
     },
     about: {
+       eyebrow: '01 / about',
        title: 'About Me',
     p1: 'After several years working in technical support, I decided to transition into web development — a field that appeals to me for its technical depth and logical problem-solving.',
     p2: 'I initially started learning to code on my own four years ago. I am now completing a two-year Web Development program to further strengthen my technical skills.',
@@ -79,6 +84,7 @@ export const translations = {
     hobbies: 'Outside of coding, I enjoy music, video games, and traveling.',
     },
     portfolio: {
+      eyebrow: '02 / portfolio',
       title: 'My',
       titleEm: 'projects',
       intro: 'Through these projects, I have worked with technologies such as HTML, CSS, JavaScript, and PHP while developing my web development skills.',
@@ -89,6 +95,7 @@ export const translations = {
       technologies: 'Technologies',
     },
     services: {
+      eyebrow: '03 / services',
       title: 'MY SERVICES',
       intro: 'As a junior web developer, I offer support for small websites and projects that need to be created or improved.',
       competences: 'Skills',
@@ -96,6 +103,7 @@ export const translations = {
       loading: 'Loading…',
     },
     contact: {
+      eyebrow: '04 / contact',
       title: 'Get in Touch',
       intro: 'Have a project, a question or simply want to connect?',
       formIntro: 'Or send me a message:',

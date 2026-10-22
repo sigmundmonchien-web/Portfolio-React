@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import { sendMessage } from '../Api/Api'
 import { useLang } from '../i18n/useLang'
-import {  } from '../i18n/LanguageContext'
+import styles from './Contact.module.css'
 
 export default function Contact() {
   const [form, setForm] = useState({ nom: '', email: '', message: '' })
@@ -33,24 +33,25 @@ export default function Contact() {
   }
 
   return (
-    <section id="contact">
-      <div className="contact-container">
-        <div className="contact-info">
-          <h1>{t.contact.title}</h1>
-          <p className="intro">{t.contact.intro}</p>
-          <div className="contact-links">
-            <div className="contact-link-item">
-              <span className="contact-link-label">Email</span>
+    <section id="contact" className={`wrap ${styles.contact}`}>
+      <div className={styles.grid}>
+        <div className={styles.info}>
+          <div className="eyebrow">{t.contact.eyebrow}</div>
+          <h2 className={styles.title}>{t.contact.title}</h2>
+          <p className={styles.intro}>{t.contact.intro}</p>
+          <div className={styles.links}>
+            <div className={styles.linkItem}>
+              <span className={styles.linkLabel}>Email</span>
               <a href="mailto:alberty_s@live.be">alberty_s@live.be</a>
             </div>
-            <div className="contact-link-item">
-              <span className="contact-link-label">GitLab</span>
+            <div className={styles.linkItem}>
+              <span className={styles.linkLabel}>GitLab</span>
               <a href="https://git.bes-webdeveloper-seraing.be/alberty" target="_blank" rel="noreferrer">
                 git.bes-webdeveloper-seraing.be/alberty
               </a>
             </div>
-            <div className="contact-link-item">
-              <span className="contact-link-label">Portfolio</span>
+            <div className={styles.linkItem}>
+              <span className={styles.linkLabel}>Portfolio</span>
               <a href="https://alberty.bes-webdeveloper-seraing.be/portfolio-react" target="_blank" rel="noreferrer">
                 https://alberty.bes-webdeveloper-seraing.be/portfolio-react
               </a>
@@ -58,54 +59,54 @@ export default function Contact() {
           </div>
         </div>
 
-        <div className="contact-form">
-          <p className="form-intro">{t.contact.formIntro}</p>
-          <form onSubmit={handleSubmit} noValidate>
-            <div className="form-field">
+        <div className={styles.formWrap}>
+          <p className={styles.formIntro}>{t.contact.formIntro}</p>
+          <form onSubmit={handleSubmit} noValidate className={styles.form}>
+            <div className={styles.field}>
               <label htmlFor="nom">{t.contact.name}</label>
               <input
                 id="nom" name="nom" type="text"
                 value={form.nom} onChange={handleChange} onBlur={handleBlur}
-                className={touched.nom && !form.nom.trim() ? 'invalid' : ''}
+                className={touched.nom && !form.nom.trim() ? styles.invalid : ''}
                 autoComplete="name"
               />
               {touched.nom && !form.nom.trim() && (
-                <span className="field-error">{t.contact.errorName}</span>
+                <span className={styles.fieldError}>{t.contact.errorName}</span>
               )}
             </div>
 
-            <div className="form-field">
+            <div className={styles.field}>
               <label htmlFor="email">{t.contact.email}</label>
               <input
                 id="email" name="email" type="email"
                 value={form.email} onChange={handleChange} onBlur={handleBlur}
-                className={touched.email && !form.email.includes('@') ? 'invalid' : ''}
+                className={touched.email && !form.email.includes('@') ? styles.invalid : ''}
                 autoComplete="email"
               />
               {touched.email && !form.email.includes('@') && (
-                <span className="field-error">{t.contact.errorEmail}</span>
+                <span className={styles.fieldError}>{t.contact.errorEmail}</span>
               )}
             </div>
 
-            <div className="form-field">
+            <div className={styles.field}>
               <label htmlFor="message">{t.contact.message}</label>
               <textarea
                 id="message" name="message" rows="5"
                 value={form.message} onChange={handleChange} onBlur={handleBlur}
-                className={touched.message && !form.message.trim() ? 'invalid' : ''}
+                className={touched.message && !form.message.trim() ? styles.invalid : ''}
               />
               {touched.message && !form.message.trim() && (
-                <span className="field-error">{t.contact.errorMessage}</span>
+                <span className={styles.fieldError}>{t.contact.errorMessage}</span>
               )}
             </div>
 
-            <button className="btn" type="submit" disabled={sending || !isValid}>
+            <button className="btn btn--solid" type="submit" disabled={sending || !isValid}>
               {sending ? t.contact.sending : t.contact.send}
             </button>
           </form>
 
-          {sentOk === true && <p className="alert alert-success">{t.contact.success}</p>}
-          {sentOk === false && <p className="alert alert-danger">{t.contact.errorSend} {errorMsg}</p>}
+          {sentOk === true && <p className={`${styles.alert} ${styles.alertSuccess}`}>{t.contact.success}</p>}
+          {sentOk === false && <p className={`${styles.alert} ${styles.alertDanger}`}>{t.contact.errorSend} {errorMsg}</p>}
         </div>
       </div>
     </section>

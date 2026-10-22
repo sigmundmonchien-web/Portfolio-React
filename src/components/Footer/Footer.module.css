@@ -1,0 +1,39 @@
+.foot {
+  border-top: 1px solid var(--line-soft);
+  margin-top: auto;
+}
+
+.inner {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+  flex-wrap: wrap;
+  padding-top: 30px;
+  padding-bottom: 30px;
+  font-family: var(--mono);
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ink-55);
+}
+
+.links {
+  display: flex;
+  gap: 24px;
+}
+
+.inner a {
+  color: var(--accent);
+  transition: opacity 0.2s;
+}
+.inner a:hover {
+  opacity: 0.8;
+}
+
+@media (max-width: 560px) {
+  .inner {
+    flex-direction: column;
+    text-align: center;
+  }
+}

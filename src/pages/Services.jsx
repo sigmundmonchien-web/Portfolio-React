@@ -1,6 +1,7 @@
 import { useState, useEffect } from 'react'
 import { getCompetences, getTechnologies } from '../api/api'
 import { useLang } from '../i18n/useLang'
+import styles from './Services.module.css'
 
 export default function Services() {
   const [competences, setCompetences] = useState([])
@@ -24,33 +25,34 @@ export default function Services() {
   }, [])
 
   return (
-    <section id="services">
-      <div className="header-intro-wrapper">
-        <div className="header-container">
-          <h1>{t.services.title}</h1>
+    <section id="services" className={`wrap ${styles.services}`}>
+      <div className={styles.headerWrapper}>
+        <div className="eyebrow">{t.services.eyebrow}</div>
+        <div className={styles.headerContainer}>
+          <h2 className={styles.title}>{t.services.title}</h2>
         </div>
-        <p className="intro">{t.services.intro}</p>
+        <p className={styles.intro}>{t.services.intro}</p>
       </div>
 
-      <div className="services-columns">
-        <div className="services-container">
-          <h2>{t.services.competences}</h2>
-          {loadingC && <p className="loading-text">{t.services.loading}</p>}
-          {errorC && <p className="error">{errorC}</p>}
-          <ul className="competence-list">
+      <div className={styles.columns}>
+        <div className={styles.card}>
+          <h3 className={styles.cardTitle}>{t.services.competences}</h3>
+          {loadingC && <p className={styles.loadingText}>{t.services.loading}</p>}
+          {errorC && <p className={styles.error}>{errorC}</p>}
+          <ul className={styles.list}>
             {competences.map(c => (
-              <li key={c.id}><span className="list-marker">—</span>{c.nom}</li>
+              <li key={c.id}><span className={styles.listMarker}>—</span>{c.nom}</li>
             ))}
           </ul>
         </div>
 
-        <div className="services-container">
-          <h2>{t.services.technologies}</h2>
-          {loadingT && <p className="loading-text">{t.services.loading}</p>}
-          {errorT && <p className="error">{errorT}</p>}
-          <ul className="tech-list">
+        <div className={styles.card}>
+          <h3 className={styles.cardTitle}>{t.services.technologies}</h3>
+          {loadingT && <p className={styles.loadingText}>{t.services.loading}</p>}
+          {errorT && <p className={styles.error}>{errorT}</p>}
+          <ul className={styles.list}>
             {technologies.map(tech => (
-              <li key={tech.id}><span className="list-marker">—</span>{tech.nom}</li>
+              <li key={tech.id}><span className={styles.listMarker}>—</span>{tech.nom}</li>
             ))}
           </ul>
         </div>

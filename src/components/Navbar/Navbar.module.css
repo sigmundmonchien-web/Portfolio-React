@@ -1,0 +1,136 @@
+.hoverZone {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 20px;
+  z-index: 1001;
+}
+
+.header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  z-index: 1000;
+  transition: transform 0.3s ease;
+  backdrop-filter: blur(14px);
+  background: oklch(0.19 0.055 18 / 0.72);
+  border-bottom: 1px solid var(--line-soft);
+}
+
+.inner {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 24px;
+  padding-top: 16px;
+  padding-bottom: 16px;
+}
+
+.monogram {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 42px;
+  height: 42px;
+  flex-shrink: 0;
+  border: 1px solid oklch(0.93 0.02 60 / 0.35);
+  border-radius: 6px;
+}
+
+.monogram img {
+  width: 22px;
+  height: 22px;
+  object-fit: contain;
+}
+
+.menuToggle {
+  display: none;
+}
+
+.hamburger {
+  display: none;
+  cursor: pointer;
+}
+
+.hamburgerLine {
+  display: block;
+  width: 22px;
+  height: 2px;
+  background: var(--ink);
+  margin: 5px 0;
+}
+
+.links {
+  display: flex;
+  align-items: center;
+  gap: 30px;
+  font-family: var(--mono);
+  font-size: 12px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.navLink {
+  color: var(--ink-70);
+  transition: color 0.2s;
+}
+.navLink:hover {
+  color: var(--accent);
+}
+.navLinkActive {
+  color: var(--accent);
+}
+
+.cta {
+  padding: 9px 18px;
+  border-radius: 100px;
+  border: 1px solid var(--accent);
+  color: var(--accent);
+  transition: background 0.2s, color 0.2s;
+}
+.cta:hover {
+  background: var(--accent);
+  color: var(--accent-ink);
+}
+
+.langToggle {
+  background: none;
+  border: 1px solid oklch(0.93 0.02 60 / 0.35);
+  color: var(--ink-70);
+  font-family: var(--mono);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  padding: 6px 12px;
+  border-radius: 100px;
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: border-color 0.2s, color 0.2s;
+}
+.langToggle:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+@media (max-width: 768px) {
+  .inner {
+    flex-wrap: wrap;
+  }
+  .hamburger {
+    display: block;
+  }
+  .links {
+    width: 100%;
+    display: none;
+    order: 3;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 16px;
+    padding-top: 16px;
+  }
+  #menu-toggle:checked ~ .links {
+    display: flex;
+  }
+}
