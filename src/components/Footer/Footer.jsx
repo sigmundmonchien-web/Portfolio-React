@@ -8,7 +8,7 @@ export default function Footer() {
       <div className={`wrap ${styles.inner}`}>
         <p>{t.footer.rights}</p>
         <div className={styles.links}>
-          <a href="https://git.bes-webdeveloper-seraing.be/alberty" target="_blank" rel="noreferrer">GitLab</a>
+          <a href="https://github.com/sigmundmonchien-web" target="_blank" rel="noreferrer">GitHub</a>
           <a href="mailto:alberty_s@live.be">Email</a>
         </div>
       </div>

@@ -1,5 +1,5 @@
 import { useState, useEffect } from 'react'
-import { getCompetences, getTechnologies } from '../api/api'
+import { getCompetences, getTechnologies } from '../api/client'
 import { useLang } from '../i18n/useLang'
 import styles from './Services.module.css'
 

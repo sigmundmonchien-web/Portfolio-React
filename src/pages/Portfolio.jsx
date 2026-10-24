@@ -1,9 +1,7 @@
 import { useState, useEffect } from 'react'
-import { getProjects } from '../api/api'
+import { getProjects } from '../api/client'
 import { useLang } from '../i18n/useLang'
 import styles from './Portfolio.module.css'
-
-const IMAGE_BASE = 'https://alberty.bes-webdeveloper-seraing.be/portfoliodynamique/admin/uploads/'
 
 export default function Portfolio() {
   const [projects, setProjects] = useState([])
@@ -45,11 +43,12 @@ export default function Portfolio() {
         )}
         {projects.map(project => (
           <div className={styles.card} key={project.id}>
-            {project.image
+            {project.image_url
               ? <img
                   className={styles.cardImage}
-                  src={IMAGE_BASE + encodeURIComponent(project.image)}
-                  alt={`${project.titre}`}
+                  src={project.image_url}
+                  alt={project.titre}
+                  loading="lazy"
                 />
               : <div className={styles.cardImagePlaceholder}>{t.portfolio.noImage}</div>
             }

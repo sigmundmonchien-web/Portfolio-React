@@ -54,7 +54,9 @@ export const translations = {
       errorSend: "Échec de l'envoi.",
       errorName: 'Le nom est obligatoire.',
       errorEmail: 'Email invalide.',
-      errorMessage: 'Le message est obligatoire.',
+      errorMessage: 'Le message doit faire entre 10 et 5000 caractères.',
+      errorTooMany: 'Trop de messages envoyés depuis votre connexion. Réessayez dans une heure.',
+      errorNetwork: "Le serveur ne répond pas. Réessayez plus tard ou écrivez-moi directement par email.",
     },
     footer: {
       rights: '© 2026 Suzon Alberty. Tous droits réservés.',
@@ -116,7 +118,9 @@ export const translations = {
       errorSend: 'Failed to send the message',
       errorName: 'Name is required.',
       errorEmail: 'Please enter a valid email address.',
-      errorMessage: 'Message is required.',
+      errorMessage: 'The message must be between 10 and 5000 characters.',
+      errorTooMany: 'Too many messages sent from your connection. Please try again in an hour.',
+      errorNetwork: 'The server is not responding. Please try again later or email me directly.',
     },
     footer: {
       rights: '© 2026 Suzon Alberty. All rights reserved.',
