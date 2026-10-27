@@ -52,11 +52,12 @@ async function request(path, options = {}) {
   return body?.data
 }
 
-export const getProjects = () => request('/projects')
+// lang : 'fr' ou 'en' — l'API renvoie les textes traduits, ou le français si la traduction manque
+export const getProjects = (lang = 'fr') => request(`/projects?lang=${lang}`)
 
-export const getProject = (id) => request(`/projects/${encodeURIComponent(id)}`)
+export const getProject = (id, lang = 'fr') => request(`/projects/${encodeURIComponent(id)}?lang=${lang}`)
 
-export const getCompetences = () => request('/competences')
+export const getCompetences = (lang = 'fr') => request(`/competences?lang=${lang}`)
 
 export const getTechnologies = () => request('/technologies')
 

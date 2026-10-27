@@ -1,6 +1,6 @@
 import { useState } from 'react'
-import { sendMessage } from '../api/client'
-import { useLang } from '../i18n/useLang'
+import { sendMessage } from '../../api/client'
+import { useLang } from '../../i18n/useLang'
 import styles from './Contact.module.css'
 
 const EMPTY_FORM = { nom: '', email: '', message: '', website: '' }
@@ -59,23 +59,20 @@ export default function Contact() {
   }
 
   return (
-    <section id="contact" className={`wrap ${styles.contact}`}>
-      <div className={styles.grid}>
-        <div className={styles.info}>
+    <section id="contact" className={`section ${styles.contact}`}>
+      <div className={styles.bloom} aria-hidden="true"></div>
+      <div className={`wrap ${styles.inner}`}>
+        <div className={styles.head}>
           <div className="eyebrow">{t.contact.eyebrow}</div>
-          <h2 className={styles.title}>{t.contact.title}</h2>
-          <p className={styles.intro}>{t.contact.intro}</p>
-          <div className={styles.links}>
-            <div className={styles.linkItem}>
-              <span className={styles.linkLabel}>Email</span>
-              <a href="mailto:alberty_s@live.be">alberty_s@live.be</a>
-            </div>
-            <div className={styles.linkItem}>
-              <span className={styles.linkLabel}>GitHub</span>
-              <a href="https://github.com/sigmundmonchien-web" target="_blank" rel="noreferrer">
-                github.com/sigmundmonchien-web
-              </a>
-            </div>
+          <h2 className={styles.title}>
+            {t.contact.titleStart}<span className="serif-i accent">{t.contact.titleEm}</span>{t.contact.titleEnd}
+          </h2>
+          <p className={styles.lede}>{t.contact.lede}</p>
+          <div className={styles.btnRow}>
+            <a href="mailto:alberty_s@live.be" className="btn btn--solid">alberty_s@live.be</a>
+            <a href="https://github.com/sigmundmonchien-web" className="btn btn--ghost" target="_blank" rel="noopener noreferrer">
+              GitHub ↗
+            </a>
           </div>
         </div>
 

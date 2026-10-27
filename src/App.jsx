@@ -1,23 +1,25 @@
 import Navbar from './components/Navbar/Navbar'
 import Footer from './components/Footer/Footer'
-import Home from './pages/Home'
-import AboutMe from './pages/AboutMe'
-import Portfolio from './pages/Portfolio'
-import Services from './pages/Services'
-import Contact from './pages/Contact'
+import Hero from './sections/Hero/Hero'
+import About from './sections/About/About'
+import Skills from './sections/Skills/Skills'
+import Work from './sections/Work/Work'
+import Contact from './sections/Contact/Contact'
 
+// Ordre de la maquette Nocturne : hero, à propos, compétences, projets, contact
 export default function App() {
   return (
     <>
       <Navbar />
       <main>
-        <Home />
-        <AboutMe />
-        <Portfolio />
-        <Services />
+        <Hero />
+        <About />
+        <Skills />
+        <Work />
         <Contact />
       </main>
       <Footer />
+      <div className="grain" aria-hidden="true"></div>
     </>
   )
 }

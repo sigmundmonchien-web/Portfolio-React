@@ -6,10 +6,11 @@ export default function Footer() {
   return (
     <footer className={styles.foot}>
       <div className={`wrap ${styles.inner}`}>
-        <p>{t.footer.rights}</p>
+        <span>{t.footer.rights}</span>
         <div className={styles.links}>
-          <a href="https://github.com/sigmundmonchien-web" target="_blank" rel="noreferrer">GitHub</a>
+          <a href="https://github.com/sigmundmonchien-web" target="_blank" rel="noopener noreferrer">GitHub</a>
           <a href="mailto:alberty_s@live.be">Email</a>
+          <a href="#top">{t.footer.top}</a>
         </div>
       </div>
     </footer>

@@ -1,0 +1,170 @@
+.work {
+  background: var(--bg-work);
+}
+
+.inner {
+  padding-top: 110px;
+  padding-bottom: 110px;
+}
+
+.head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 24px;
+  margin-bottom: 56px;
+  flex-wrap: wrap;
+}
+
+.headL {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.title {
+  font-family: var(--serif);
+  font-size: 44px;
+  line-height: 1.05;
+  letter-spacing: -0.01em;
+}
+
+.count {
+  font-family: var(--mono);
+  font-size: 11px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: oklch(0.93 0.02 60 / 0.5);
+}
+
+.list {
+  list-style: none;
+}
+
+.project {
+  display: grid;
+  grid-template-columns: 64px 320px 1fr;
+  gap: 36px;
+  align-items: center;
+  padding: 34px 0;
+  border-top: 1px solid var(--line);
+  transition: background 0.2s;
+}
+.project:last-child { border-bottom: 1px solid var(--line); }
+.project:hover { background: oklch(0.19 0.055 18 / 0.4); }
+
+.num {
+  font-family: var(--serif);
+  font-style: italic;
+  font-size: 30px;
+  color: var(--accent);
+}
+
+/* --- Vignette : image du projet, ou "blooms" de couleur si pas d'image --- */
+.thumb {
+  position: relative;
+  height: 184px;
+  border: 1px solid oklch(0.93 0.02 60 / 0.16);
+  border-radius: 4px;
+  overflow: hidden;
+  background: oklch(0.13 0.045 16);
+}
+
+.thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.label {
+  position: absolute;
+  left: 12px;
+  bottom: 10px;
+  font-family: var(--mono);
+  font-size: 10px;
+  letter-spacing: 0.12em;
+  color: var(--ink-70);
+  padding: 3px 6px;
+  border-radius: 3px;
+  background: oklch(0.13 0.045 16 / 0.7); /* reste lisible sur une vraie image */
+}
+
+.bloom1 { width: 250px; height: 250px; left: -10px; top: -40px; filter: blur(24px); opacity: 0.92; }
+.bloom2 { width: 190px; height: 190px; right: -20px; bottom: -30px; opacity: 0.82; }
+
+.thumbA .bloom1 { background: radial-gradient(circle, var(--accent) 0%, transparent 66%); }
+.thumbA .bloom2 { background: radial-gradient(circle, oklch(0.72 0.12 265) 0%, transparent 64%); }
+.thumbB .bloom1 { background: radial-gradient(circle, oklch(0.72 0.12 265) 0%, transparent 66%); left: 60px; }
+.thumbB .bloom2 { background: radial-gradient(circle, var(--accent) 0%, transparent 64%); }
+.thumbC .bloom1 { background: radial-gradient(circle, oklch(0.78 0.09 210) 0%, transparent 64%); left: 30px; top: -20px; }
+.thumbC .bloom2 { background: radial-gradient(circle, var(--accent) 0%, transparent 64%); left: -20px; right: auto; }
+.thumbD .bloom1 { background: radial-gradient(circle, oklch(0.7 0.13 285) 0%, transparent 66%); left: auto; right: -30px; }
+.thumbD .bloom2 { background: radial-gradient(circle, var(--accent) 0%, transparent 64%); left: 0; right: auto; bottom: -40px; }
+
+/* --- Texte --- */
+.body {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.titleRow {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+
+.body h3 {
+  font-family: var(--serif);
+  font-size: 30px;
+  letter-spacing: -0.01em;
+}
+
+.body p {
+  max-width: 52ch;
+  font-family: var(--serif);
+  font-weight: 300;
+  font-size: 17px;
+  line-height: 1.55;
+  color: var(--ink-75);
+  white-space: pre-line; /* garde les retours à la ligne saisis dans l'admin */
+}
+
+.links {
+  display: flex;
+  gap: 20px;
+  flex-wrap: wrap;
+  margin-top: 4px;
+  font-family: var(--mono);
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.links a {
+  color: var(--ink-75);
+  border-bottom: 1px solid var(--line);
+  padding-bottom: 2px;
+  transition: color 0.2s, border-color 0.2s;
+}
+.links a:hover {
+  color: var(--accent);
+  border-color: var(--accent);
+}
+
+.status {
+  font-family: var(--serif);
+  font-style: italic;
+  color: var(--ink-55);
+}
+
+@media (max-width: 900px) {
+  .inner { padding-top: 80px; padding-bottom: 80px; }
+  .title { font-size: 34px; }
+  .project { grid-template-columns: 40px 1fr; gap: 20px 16px; }
+  .thumb { grid-column: 1 / -1; grid-row: 1; }
+  .num { font-size: 24px; align-self: start; }
+  .body h3 { font-size: 24px; }
+}

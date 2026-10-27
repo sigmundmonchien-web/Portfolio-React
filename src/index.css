@@ -39,19 +39,13 @@
 
 html {
   scroll-behavior: smooth;
-  height: 100%;
-  scroll-snap-type: y proximity;
 }
 
 body {
-  height: 100%;
   background: var(--bg);
   color: var(--ink);
   font-family: var(--mono);
   -webkit-font-smoothing: antialiased;
-  display: flex;
-  flex-direction: column;
-  min-height: 100vh;
 }
 
 a {
@@ -73,25 +67,28 @@ h1, h2, h3 {
   padding-right: 40px;
 }
 
-/* Scroll snap "par section" : chaque section occupe le viewport entier
-   et accroche au scroll. proximity (pas mandatory) laisse une section
-   plus haute que 100vh (contenu long sur mobile) se scroller librement
-   au lieu de forcer le snap au milieu de son contenu. */
-#hero, #aboutme, #portfolio, #services, #contact {
-  min-height: 100vh;
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  scroll-snap-align: start;
-  scroll-margin-top: 90px; /* compense la nav fixed (~74px) */
+/* Sections : filet de séparation + décalage d'ancre sous la nav fixe */
+.section {
+  position: relative;
+  border-top: 1px solid var(--line-soft);
 }
 
-/* Les enfants flex refusent par défaut de rétrécir sous leur contenu
-   (min-width: auto) : sans ça, une grille interne avec minmax(280px, …)
-   fait déborder la section horizontalement sur petit écran. */
-#hero > *, #aboutme > *, #portfolio > *, #services > *, #contact > * {
-  min-width: 0;
-  width: 100%;
+#top, #about, #skills, #work, #contact {
+  scroll-margin-top: 74px;
+}
+
+/* Focus clavier visible partout */
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+
+@media (max-width: 560px) {
+  .wrap { padding-left: 22px; padding-right: 22px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
 }
 
 .eyebrow {
