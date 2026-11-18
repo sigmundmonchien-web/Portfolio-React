@@ -1,16 +1,16 @@
 import { useLang } from '../../i18n/useLang'
 import Typewriter from '../../components/Typewriter/Typewriter'
 import portraitHalftone from '../../assets/portrait-halftone.png'
-import portraitEyes from '../../assets/portrait-eyes.png'
-import portraitFace from '../../assets/portrait-face.png'
-import portraitMouth from '../../assets/portrait-mouth.png'
+import flowerDaisy from '../../assets/flower-daisy.png'
+import flowerSprig from '../../assets/flower-sprig.png'
+import flowerLeaf from '../../assets/flower-leaf.png'
 import styles from './Hero.module.css'
 
-// Petits cadres autour du portrait : trois détails d'une autre photo, en trame de points
+// Petits cadres autour du portrait : fleurs séchées façon herbier, en trame de points
 const CROPS = [
-  { src: portraitEyes, className: styles.cropTopRight },
-  { src: portraitFace, className: styles.cropMidRight },
-  { src: portraitMouth, className: styles.cropBottomLeft },
+  { src: flowerDaisy, className: styles.cropTopRight },
+  { src: flowerSprig, className: styles.cropMidRight },
+  { src: flowerLeaf, className: styles.cropBottomLeft },
 ]
 
 export default function Hero() {

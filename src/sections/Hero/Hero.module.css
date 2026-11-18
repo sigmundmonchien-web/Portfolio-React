@@ -164,7 +164,7 @@
   animation: flicker 3.7s linear infinite;
 }
 
-/* --- Petits cadres autour du portrait : détails d'une autre photo en trame de points --- */
+/* --- Petits cadres autour du portrait : fleurs séchées en trame de points --- */
 .crop {
   position: absolute;
   width: 92px;
