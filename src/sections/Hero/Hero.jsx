@@ -1,12 +1,16 @@
 import { useLang } from '../../i18n/useLang'
+import Typewriter from '../../components/Typewriter/Typewriter'
 import portraitHalftone from '../../assets/portrait-halftone.png'
+import portraitEyes from '../../assets/portrait-eyes.png'
+import portraitFace from '../../assets/portrait-face.png'
+import portraitMouth from '../../assets/portrait-mouth.png'
 import styles from './Hero.module.css'
 
-// Petits cadres décoratifs autour du portrait (maquette Nocturne) : purement visuels
+// Petits cadres autour du portrait : trois détails d'une autre photo, en trame de points
 const CROPS = [
-  { word: 'like', className: styles.cropTopRight, accent: true },
-  { word: 'a', className: styles.cropMidRight, alt: true },
-  { word: 'dream', className: styles.cropBottomLeft },
+  { src: portraitEyes, className: styles.cropTopRight },
+  { src: portraitFace, className: styles.cropMidRight },
+  { src: portraitMouth, className: styles.cropBottomLeft },
 ]
 
 export default function Hero() {
@@ -44,14 +48,13 @@ export default function Hero() {
             <img className={styles.photo} src={portraitHalftone} alt={t.hero.portraitAlt} />
             <div className="dots"></div>
             <div className={`dots ${styles.dotsDark}`}></div>
-            <div className={styles.label}>fig.01 / bloom</div>
+            <Typewriter className={styles.label} text="fig.01 / bloom" delay={700} />
           </div>
           <div className={styles.figframeRule}></div>
 
-          {CROPS.map(({ word, className, accent, alt }) => (
-            <div key={word} className={`${styles.crop} ${className}`} aria-hidden="true">
-              <div className={`${styles.cropWord} ${accent ? 'accent' : ''}`}>{word}</div>
-              <div className={`${styles.cropTile} ${alt ? styles.cropTileAlt : ''}`}></div>
+          {CROPS.map(({ src, className }) => (
+            <div key={src} className={`${styles.crop} ${className}`} aria-hidden="true">
+              <img src={src} alt="" className={styles.cropPhoto} loading="lazy" />
             </div>
           ))}
         </div>

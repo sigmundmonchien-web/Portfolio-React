@@ -139,7 +139,7 @@
   top: 70px;
   background: radial-gradient(circle, var(--accent) 0%, transparent 68%);
   opacity: 0.95;
-  animation: drift 16s ease-in-out infinite;
+  animation: drift 16s ease-in-out infinite, flicker-soft 5.3s ease-in-out infinite;
 }
 
 .bloomB {
@@ -161,37 +161,60 @@
   background: radial-gradient(circle, oklch(0.97 0.02 250) 0%, transparent 60%);
   filter: blur(14px);
   opacity: 0.85;
-  animation: breathe 9s ease-in-out infinite;
+  animation: flicker 3.7s linear infinite;
 }
 
-/* --- Petits cadres décoratifs ("like / a / dream") --- */
-.crop { position: absolute; }
-.cropWord {
-  font-family: var(--mono);
-  font-size: 11px;
-  letter-spacing: 0.1em;
-  margin-bottom: 5px;
-  color: var(--ink-70);
-}
-.cropWord:global(.accent) { color: var(--accent); }
-.cropTile {
-  width: 78px;
-  height: 78px;
+/* --- Petits cadres autour du portrait : détails d'une autre photo en trame de points --- */
+.crop {
+  position: absolute;
+  width: 92px;
+  height: 92px;
+  overflow: hidden;
   border: 1px solid oklch(0.93 0.02 60 / 0.4);
   background: var(--bg-frame);
-  background-image: radial-gradient(circle, var(--accent) 1px, transparent 1.6px);
-  background-size: 6px 6px;
 }
-.cropTileAlt { background-image: radial-gradient(circle, oklch(0.72 0.12 265) 1px, transparent 1.6px); }
-.cropTopRight { right: -26px; top: -30px; }
-.cropMidRight { right: -30px; top: 300px; }
-.cropBottomLeft { left: -30px; bottom: -34px; }
+.cropPhoto {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  mix-blend-mode: screen;
+  animation: flicker-soft 7s ease-in-out infinite;
+}
+.cropTopRight { right: -30px; top: -34px; }
+.cropMidRight { right: -36px; top: 290px; }
+.cropMidRight .cropPhoto { animation-delay: -2.3s; }
+.cropBottomLeft { left: -34px; bottom: -38px; }
+.cropBottomLeft .cropPhoto { animation-delay: -4.6s; }
+
+/* --- Scintillement de la lumière --- */
+/* Irrégulier exprès : une lumière qui scintille ne pulse pas à un rythme régulier */
+@keyframes flicker {
+  0%, 100% { opacity: 0.85; }
+  8%  { opacity: 0.62; }
+  11% { opacity: 0.9; }
+  27% { opacity: 0.78; }
+  31% { opacity: 0.95; }
+  48% { opacity: 0.7; }
+  52% { opacity: 0.88; }
+  71% { opacity: 0.66; }
+  74% { opacity: 0.92; }
+  89% { opacity: 0.8; }
+}
+
+@keyframes flicker-soft {
+  0%, 100% { opacity: 1; }
+  23% { opacity: 0.82; }
+  26% { opacity: 0.97; }
+  58% { opacity: 0.86; }
+  62% { opacity: 1; }
+}
 
 @media (max-width: 900px) {
   .grid { grid-template-columns: 1fr; padding-top: 110px; }
   .figframe { height: 380px; order: -1; }
   .title { font-size: 68px; }
-  .cropMidRight { top: 200px; }
+  .cropMidRight { top: 190px; }
 }
 
 @media (max-width: 560px) {
@@ -200,5 +223,5 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .bloomA, .bloomB, .bloomC { animation: none; }
+  .bloomA, .bloomB, .bloomC, .cropPhoto { animation: none; }
 }
