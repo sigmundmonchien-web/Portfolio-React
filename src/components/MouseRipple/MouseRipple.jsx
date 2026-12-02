@@ -105,6 +105,7 @@ export default function MouseRipple({ targetRef }) {
       gl.uniform1f(u.time, time)
       gl.uniform1f(u.hover, mouse.hover)
       gl.drawArrays(gl.TRIANGLES, 0, 3)
+      canvas.dataset.ready = 'true' // visible seulement une fois qu'il a vraiment dessiné
       // on s'arrête quand la souris est partie et que le halo s'est éteint
       raf = mouse.target === 0 && mouse.hover < 0.005 ? 0 : requestAnimationFrame(frame)
     }
@@ -137,7 +138,9 @@ export default function MouseRipple({ targetRef }) {
       observer.disconnect()
       target.removeEventListener('pointermove', onMove)
       target.removeEventListener('pointerleave', onLeave)
-      gl.getExtension('WEBGL_lose_context')?.loseContext()
+      delete canvas.dataset.ready
+      // Pas de loseContext() ici : en développement, React démonte et remonte le composant
+      // tout de suite, et le canvas récupérerait un contexte perdu (affiché en blanc).
     }
   }, [targetRef])
 

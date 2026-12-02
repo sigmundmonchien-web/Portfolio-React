@@ -7,4 +7,6 @@
   display: block;
   pointer-events: none;
   mix-blend-mode: screen;
+  opacity: 0; /* caché tant que rien n'est dessiné : jamais de rectangle blanc ou noir */
 }
+.canvas[data-ready] { opacity: 1; }
