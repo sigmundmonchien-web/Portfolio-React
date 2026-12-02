@@ -1,0 +1,10 @@
+/* Le canvas ne fait qu'ajouter de la lumière : en "screen", son noir est invisible */
+.canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+  pointer-events: none;
+  mix-blend-mode: screen;
+}

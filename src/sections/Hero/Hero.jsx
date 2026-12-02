@@ -1,4 +1,6 @@
+import { useRef } from 'react'
 import { useLang } from '../../i18n/useLang'
+import MouseRipple from '../../components/MouseRipple/MouseRipple'
 import Typewriter from '../../components/Typewriter/Typewriter'
 import portraitHalftone from '../../assets/portrait-halftone.png'
 import flowerDaisy from '../../assets/flower-daisy.png'
@@ -15,9 +17,11 @@ const CROPS = [
 
 export default function Hero() {
   const { t } = useLang()
+  const heroRef = useRef(null)
 
   return (
-    <section id="top" className={styles.hero}>
+    <section id="top" ref={heroRef} className={styles.hero}>
+      <MouseRipple targetRef={heroRef} />
       <div className={styles.vignette}></div>
       <div className={`wrap ${styles.grid}`}>
 
