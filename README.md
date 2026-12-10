@@ -4,6 +4,8 @@ Mon portfolio de développeuse web, en React. C'est la deuxième version : la pr
 
 Les projets et les compétences ne sont pas écrits dans le code : ils viennent de l'API de mon back-end PHP, [Portfolio-MVC](https://github.com/sigmundmonchien-web/Portfolio-MVC), où je les gère depuis une interface d'administration.
 
+> Développé avec l'aide de Claude (Anthropic), un assistant IA utilisé pour proposer du code, le relire et rédiger les commentaires qui expliquent son fonctionnement.
+
 ![Page d'accueil](docs/accueil.jpg)
 
 | Projets | Sur téléphone |
