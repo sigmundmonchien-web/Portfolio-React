@@ -22,6 +22,7 @@ export const translations = {
       ctaContact: 'Me contacter',
       stack: ['HTML', 'CSS', 'JavaScript', 'React', 'Angular', 'TypeScript', 'PHP', 'Symfony', 'SQL', 'Git'],
       portraitAlt: 'Portrait de Suzon Alberty en trame de points',
+      figLabel: 'fig.01 / autoportrait',
     },
     about: {
       eyebrow: '01 / à propos',
@@ -106,6 +107,7 @@ export const translations = {
       ctaContact: 'Get in touch',
       stack: ['HTML', 'CSS', 'JavaScript', 'React', 'Angular', 'TypeScript', 'PHP', 'Symfony', 'SQL', 'Git'],
       portraitAlt: 'Halftone portrait of Suzon Alberty',
+      figLabel: 'fig.01 / self-portrait',
     },
     about: {
       eyebrow: '01 / about',
