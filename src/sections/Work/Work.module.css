@@ -154,6 +154,23 @@
   border-color: var(--accent);
 }
 
+.more {
+  margin-top: 36px;
+  font-family: var(--serif);
+  font-style: italic;
+  font-size: 17px;
+  color: var(--ink-55);
+}
+.more a {
+  color: var(--ink-75);
+  border-bottom: 1px solid var(--line);
+  transition: color 0.2s, border-color 0.2s;
+}
+.more a:hover {
+  color: var(--accent);
+  border-color: var(--accent);
+}
+
 .status {
   font-family: var(--serif);
   font-style: italic;

@@ -78,6 +78,14 @@ export default function Work() {
             ))}
           </ol>
         )}
+
+        <p className={styles.more}>
+          {t.work.moreStart}
+          <a href="https://github.com/sigmundmonchien-web/Portfolio-React" target="_blank" rel="noopener noreferrer">{t.work.moreLink}</a>
+          {t.work.moreMiddle}
+          <a href="https://github.com/sigmundmonchien-web" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+          {t.work.moreEnd}
+        </p>
       </div>
     </section>
   )

@@ -56,6 +56,10 @@ export const translations = {
       demo: 'Voir la démo ↗',
       code: 'Voir le code ↗',
       imageAlt: (title) => `Aperçu du projet ${title}`,
+      moreStart: 'Pour voir le reste de mes projets, comme ',
+      moreLink: 'le code de ce portfolio',
+      moreMiddle: ', rendez-vous sur ',
+      moreEnd: '.',
     },
     contact: {
       eyebrow: '04 / contact',
@@ -137,6 +141,10 @@ export const translations = {
       demo: 'Live demo ↗',
       code: 'Source code ↗',
       imageAlt: (title) => `Preview of ${title}`,
+      moreStart: 'To see the rest of my projects, such as ',
+      moreLink: 'the code of this portfolio',
+      moreMiddle: ', head over to ',
+      moreEnd: '.',
     },
     contact: {
       eyebrow: '04 / contact',
