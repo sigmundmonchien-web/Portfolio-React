@@ -1,5 +1,6 @@
 import { useState, useEffect } from 'react'
 import { useLang } from '../../i18n/useLang'
+import Logo from '../Logo/Logo'
 import styles from './Navbar.module.css'
 
 // Ordre des sections dans la page (pour surligner le lien de la section visible)
@@ -68,7 +69,7 @@ export default function Navbar() {
         style={{ transform: isVisible ? 'translateY(0)' : 'translateY(-100%)' }}
       >
         <div className={`wrap ${styles.inner}`}>
-          <a href="#top" className={styles.monogram} aria-label="Suzon Alberty">SA</a>
+          <a href="#top" className={styles.monogram} aria-label="Suzon Alberty"><Logo className={styles.logo} /></a>
 
           <input
             type="checkbox"

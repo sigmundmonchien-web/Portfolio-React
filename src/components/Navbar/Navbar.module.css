@@ -31,19 +31,19 @@
 .monogram {
   display: flex;
   align-items: center;
-  justify-content: center;
-  width: 42px;
   height: 42px;
   flex-shrink: 0;
-  border: 1px solid oklch(0.93 0.02 60 / 0.35);
-  border-radius: 6px;
+  color: var(--ink);
+  transition: color 0.2s ease, transform 0.25s ease;
+}
+.monogram:hover {
+  color: var(--accent);
+  transform: rotate(-4deg);
 }
 
-.monogram {
-  font-family: var(--serif);
-  font-style: italic;
-  font-size: 20px;
-  color: var(--ink);
+.logo {
+  height: 30px;
+  width: auto;
 }
 
 .menuToggle {
