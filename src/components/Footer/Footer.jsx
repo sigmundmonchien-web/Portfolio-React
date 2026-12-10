@@ -9,6 +9,7 @@ export default function Footer() {
         <span>{t.footer.rights}</span>
         <div className={styles.links}>
           <a href="https://github.com/sigmundmonchien-web" target="_blank" rel="noopener noreferrer">GitHub</a>
+          <a href="https://www.linkedin.com/in/suzon-alberty" target="_blank" rel="noopener noreferrer">LinkedIn</a>
           <a href="mailto:alberty_s@live.be">Email</a>
           <a href="#top">{t.footer.top}</a>
         </div>

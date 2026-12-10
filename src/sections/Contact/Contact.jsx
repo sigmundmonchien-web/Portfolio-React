@@ -73,6 +73,9 @@ export default function Contact() {
             <a href="https://github.com/sigmundmonchien-web" className="btn btn--ghost" target="_blank" rel="noopener noreferrer">
               GitHub ↗
             </a>
+            <a href="https://www.linkedin.com/in/suzon-alberty" className="btn btn--ghost" target="_blank" rel="noopener noreferrer">
+              LinkedIn ↗
+            </a>
           </div>
         </div>
 

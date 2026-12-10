@@ -37,7 +37,6 @@ export default function Skills() {
           </div>
         )}
 
-        <p className={styles.note}>{t.skills.note}</p>
       </div>
     </section>
   )
