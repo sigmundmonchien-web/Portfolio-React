@@ -14,9 +14,18 @@ export default function Navbar() {
 
   const closeMenu = () => setMenuOpen(false)
 
-  // La barre se cache en descendant, et réapparaît au survol du haut de l'écran
+  // La barre se cache quand on descend et réapparaît dès qu'on remonte un peu
+  // (ou au survol du haut de l'écran). Elle reste toujours visible en haut de la page.
   useEffect(() => {
-    const handleScroll = () => setHidden(window.scrollY > 80)
+    let lastY = window.scrollY
+    const handleScroll = () => {
+      const y = window.scrollY
+      if (y < 80) setHidden(false)
+      else if (y > lastY + 6) setHidden(true) // descend
+      else if (y < lastY - 6) setHidden(false) // remonte
+      else return // petit mouvement : on ne change rien, et on garde la position de référence
+      lastY = y
+    }
     window.addEventListener('scroll', handleScroll, { passive: true })
     return () => window.removeEventListener('scroll', handleScroll)
   }, [])
@@ -54,6 +63,8 @@ export default function Navbar() {
       <header
         className={styles.header}
         onMouseLeave={() => setHovered(false)}
+        onFocus={() => setHovered(true)}
+        onBlur={() => setHovered(false)}
         style={{ transform: isVisible ? 'translateY(0)' : 'translateY(-100%)' }}
       >
         <div className={`wrap ${styles.inner}`}>
