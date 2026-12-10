@@ -84,6 +84,7 @@ export const translations = {
     footer: {
       rights: '© 2026 Suzon Alberty · Liège, Belgique',
       top: 'Haut de page ↑',
+      backToTop: 'Remonter en haut de la page',
     },
   },
 
@@ -169,6 +170,7 @@ export const translations = {
     footer: {
       rights: '© 2026 Suzon Alberty · Liège, Belgium',
       top: 'Back to top ↑',
+      backToTop: 'Back to the top of the page',
     },
   },
 }

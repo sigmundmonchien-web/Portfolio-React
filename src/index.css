@@ -113,7 +113,12 @@ h1, h2, h3 {
   border-radius: 100px;
   border: 1px solid transparent;
   cursor: pointer;
-  transition: opacity 0.2s ease, border-color 0.2s ease, color 0.2s ease, background 0.2s ease;
+  transition: opacity 0.2s ease, border-color 0.2s ease, color 0.2s ease, background 0.2s ease,
+    transform 0.25s ease, box-shadow 0.25s ease;
+}
+.btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 22px -12px oklch(0.06 0.04 18 / 0.95);
 }
 
 .btn--solid {

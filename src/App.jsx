@@ -1,5 +1,6 @@
 import Navbar from './components/Navbar/Navbar'
 import Footer from './components/Footer/Footer'
+import BackToTop from './components/BackToTop/BackToTop'
 import Hero from './sections/Hero/Hero'
 import About from './sections/About/About'
 import Skills from './sections/Skills/Skills'
@@ -19,6 +20,7 @@ export default function App() {
         <Contact />
       </main>
       <Footer />
+      <BackToTop />
       <div className="grain" aria-hidden="true"></div>
     </>
   )
