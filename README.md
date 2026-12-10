@@ -1,16 +1,62 @@
-# React + Vite
+# Portfolio — React
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Mon portfolio de développeuse web, en React. C'est la deuxième version : la première, en Angular, est conservée dans [Portfolio-Angular](https://github.com/sigmundmonchien-web/Portfolio-Angular).
 
-Currently, two official plugins are available:
+Les projets et les compétences ne sont pas écrits dans le code : ils viennent de l'API de mon back-end PHP, [Portfolio-MVC](https://github.com/sigmundmonchien-web/Portfolio-MVC), où je les gère depuis une interface d'administration.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) (or [oxc](https://oxc.rs) when used in [rolldown-vite](https://vite.dev/guide/rolldown)) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+![Page d'accueil](docs/accueil.jpg)
 
-## React Compiler
+| Projets | Sur téléphone |
+| --- | --- |
+| ![Section projets](docs/projets.jpg) | ![Accueil sur téléphone](docs/mobile.jpg) |
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## Ce que fait le site
 
-## Expanding the ESLint configuration
+- Une seule page en cinq sections : accueil, à propos, compétences, projets, contact
+- Site en français et en anglais : la langue du navigateur est détectée, le choix est retenu, et l'API renvoie les textes dans la langue demandée
+- Formulaire de contact validé côté client, envoyé à l'API (qui revalide tout côté serveur)
+- Messages clairs quand l'API est lente, vide ou injoignable
+- Accessibilité : navigation au clavier, focus visible, textes alternatifs, animations coupées quand le système demande moins de mouvement
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+## Stack
+
+- React 19, Vite
+- CSS Modules, variables CSS pour les couleurs et la typographie
+- Pas de bibliothèque pour l'état, les traductions ou les appels HTTP : `fetch`, un contexte React et un petit hook suffisent pour un site de cette taille
+- WebGL pour le halo qui suit la souris dans l'accueil (un seul shader, sans three.js)
+
+## Lancer le projet
+
+Il faut l'API [Portfolio-MVC](https://github.com/sigmundmonchien-web/Portfolio-MVC) lancée à côté (voir son README) :
+
+```bash
+# dans le dossier Portfolio-MVC
+php -S localhost:8000 -t public
+```
+
+Puis, dans ce dossier :
+
+```bash
+npm install
+npm run dev
+```
+
+Le site s'ouvre sur http://localhost:5173/portfolio-react/. L'adresse de l'API se règle dans `.env.development` (en local) ou `.env.production` (pour la mise en ligne, voir `.env.example`).
+
+## Organisation du code
+
+```
+src/
+├── api/          client.js : appels à l'API et gestion des erreurs
+│                 useApiData.js : hook de chargement (données, chargement, erreur)
+├── i18n/         textes FR/EN et contexte de langue
+├── components/   éléments réutilisés : Navbar, Footer, TagList, Typewriter, MouseRipple
+├── sections/     une section de la page par dossier (Hero, About, Skills, Work, Contact)
+└── index.css     couleurs, typographie et styles communs
+```
+
+## Choix techniques
+
+- **Le contenu vient de l'API, le texte fixe vient du code.** Ce qui change souvent (projets, compétences) se modifie dans l'admin sans redéployer le site. Les textes de l'interface sont dans `src/i18n/translations.js`.
+- **CSS Modules** plutôt qu'une feuille globale : chaque section a ses styles, sans risque de collision de noms. Un piège rencontré : les sélecteurs `#id` sont aussi renommés par les modules, ce qui cassait le menu mobile. Il est maintenant piloté par l'état React.
+- **Le halo à la souris ne tourne que quand on s'en sert** : l'animation démarre quand la souris entre dans l'accueil et s'arrête quand elle sort. Rien sur écran tactile.
