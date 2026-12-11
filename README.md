@@ -43,7 +43,9 @@ npm install
 npm run dev
 ```
 
-Le site s'ouvre sur http://localhost:5173/portfolio-react/. L'adresse de l'API se règle dans `.env.development` (en local) ou `.env.production` (pour la mise en ligne, voir `.env.example`).
+Le site s'ouvre sur http://localhost:5173/. L'adresse de l'API se règle dans `.env.development` (en local) et `.env.production` (en ligne).
+
+En ligne : [suzonalberty.com](https://suzonalberty.com), avec l'API sur `api.suzonalberty.com`.
 
 ## Organisation du code
 
